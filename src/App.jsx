@@ -49,10 +49,30 @@ export default function App() {
   const [formData, setFormData] = useState({ name: '', phone: '' });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert(`Заявка от ${formData.name} принята! Мы свяжемся с вами по номеру ${formData.phone}`);
-    setFormData({ name: '', phone: '' });
+
+    const TELEGRAM_TOKEN = '8789762188:AAHHoTVVVkkZokBywcgFRApomADMZzD9IRQ';
+    const CHAT_ID = '5836081232';
+
+    const text = `🚀 *Новая заявка с сайта Aesthetic Pro!*\n\n👤 *Имя:* ${formData.name}\n📞 *Телефон:* ${formData.phone}`;
+
+    try {
+      await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: text,
+          parse_mode: 'Markdown'
+        })
+      });
+
+      alert('Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.');
+      setFormData({ name: '', phone: '' });
+    } catch (error) {
+      alert('Ошибка при отправке. Попробуйте еще раз или позвоните нам.');
+    }
   };
 
   const navLinks = [
