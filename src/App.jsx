@@ -130,7 +130,7 @@ export default function App() {
           
           <a href="#" className="flex items-center gap-3">
             <img 
-              src="/logo.jpg" 
+              src="/public/projects/logo.svg" 
               alt="Aesthetic Pro Logo" 
               className="w-10 h-10 rounded-full border border-slate-700 shadow-neon-blue object-cover"
             />
