@@ -19,7 +19,7 @@ const portfolioProjects = [
   {
     title: "Экспозиция Big Family Group",
     category: "ЭКСПО",
-    image: "/projects/big_family_group.jpg", // Ссылка на картинку image_9.png
+    image: "/projects/big_family_group.png", // Ссылка на картинку image_9.png
     desc: "Комплексное оформление выставочного пространства для Big Family Group. Деревянные текстуры, манекены и интеграция зоны ресепшн в единый стиль."
   },
   {
@@ -31,13 +31,13 @@ const portfolioProjects = [
   {
     title: "Экстерьер Частного Особняка",
     category: "Мебель",
-    image: "/projects/villa_exterior.jpg", // Ссылка на картинку image_7.png
+    image: "/projects/villa_exterior.png", // Ссылка на картинку image_7.png
     desc: "Визуализация и реализация фасадного оформления и ландшафтного дизайна премиальной виллы. Интеграция зоны парковки и озеленения."
   },
   {
     title: "Интерьер Обеденной Зоны Премиум-класса",
     category: "Мебель",
-    image: "/projects/dining_interior.jpg", // Ссылка на картинку image_8.png
+    image: "/projects/dining_interior.png", // Ссылка на картинку image_8.png
     desc: "Проектирование элитного интерьера столовой зоны. Подбор эксклюзивной мебели, стеновых панелей и декоративного освещения с национальными мотивами."
   }
 ];
