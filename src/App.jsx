@@ -121,7 +121,8 @@ export default function App() {
           {/* ОБНОВЛЕННЫЙ БЛОК ЛОГОТИПА */}
           <a href="#" className="flex items-center gap-3">
             <img 
-              src="/logo.jpg" // Ссылка на картинку image_10.png
+              src="/logo.png
+              " // Ссылка на картинку image_10.png
               alt="Aesthetic Pro Logo" 
               className="w-10 h-10 rounded-full border border-slate-700 shadow-neon-blue" // Иконка круглая
             />
