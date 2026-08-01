@@ -130,7 +130,7 @@ export default function App() {
           
           <a href="#" className="flex items-center gap-3">
             <img 
-              src="/public/projects/logo.svg" 
+              src="/projects/logo.svg" 
               alt="Aesthetic Pro Logo" 
               className="w-10 h-10 rounded-full border border-slate-700 shadow-neon-blue object-cover"
             />
@@ -326,7 +326,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12 text-slate-400">
           <div>
             <div className="flex items-center gap-3 mb-3">
-               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-8 h-8 rounded-full border border-slate-700 shadow-neon-blue object-cover" />
+               <img src="/projects/logo.svg" alt="Aesthetic Pro Logo" className="w-8 h-8 rounded-full border border-slate-700 shadow-neon-blue object-cover" />
                <div className="text-xl font-black font-display text-neon-blue">AESTHETIC PRO</div>
             </div>
             <p className="text-xs text-slate-500 font-light mb-2">ООО "AESTHETIC PRO"</p>
