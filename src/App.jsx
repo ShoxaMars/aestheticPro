@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-// === ИМПОРТ ВСЕХ КАРТИНОК ИЗ SRC/ASSETS ===
-import logoImg from './assets/logo.jpg';
+// Импорт изображений проектов из src/assets/
 import uzbekistanImg from './assets/uzbekistan_airports.jpg';
 import paynetImg from './assets/paynet_expo.jpg';
 import bigFamilyImg from './assets/big_family_group.jpg';
@@ -84,30 +83,36 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('Все');
 
+  const navLinks = [
+    { name: "Услуги", href: "#services" },
+    { name: "Проекты", href: "#portfolio" },
+    { name: "Этапы", href: "#steps" },
+    { name: "Контакты", href: "#contacts" }
+  ];
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const TELEGRAM_TOKEN = '8789762188:AAHHoTVVVkkZokBywcgFRApomADMZzD9IRQ';
     const CHAT_ID = '5836081232';
     const text = `🚀 *Новая заявка с сайта Aesthetic Pro!*\n\n👤 *Имя:* ${formData.name}\n📞 *Телефон:* ${formData.phone}`;
+    
     try {
-      await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+      const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chat_id: CHAT_ID, text: text, parse_mode: 'Markdown' })
       });
-      alert('Заявка успешно отправлена!');
-      setFormData({ name: '', phone: '' });
+
+      if (response.ok) {
+        alert('Заявка успешно отправлена!');
+        setFormData({ name: '', phone: '' });
+      } else {
+        alert(' Ошибка отправки заявки.');
+      }
     } catch (error) {
-      alert('Ошибка при отправке.');
+      alert('Ошибка при соединении с сервером.');
     }
   };
-
-  const navLinks = [
-    { name: "Услуги", href: "#services" },
-    { name: "Проекты", href: "#portfolio" },
-    { name: "Этапы", href: "#steps" },
-    { name: "Контакты", href: "#contacts" },
-  ];
 
   const filteredProjects = activeFilter === 'Все'
     ? portfolioProjects
@@ -125,7 +130,7 @@ export default function App() {
           
           <a href="#" className="flex items-center gap-3">
             <img 
-              src={logoImg} 
+              src="/logo.jpg" 
               alt="Aesthetic Pro Logo" 
               className="w-10 h-10 rounded-full border border-slate-700 shadow-neon-blue object-cover"
             />
@@ -146,7 +151,7 @@ export default function App() {
             <a href="tel:+998952247585" className="text-sm font-semibold text-slate-300 hover:text-white">
               +998 (95) 224 75 85
             </a>
-            <a href="#contact-form" className="px-5 py-2 text-xs font-bold uppercase border border-neon-pink text-neon-pink rounded-lg shadow-neon-pink hover:bg-neon-pink hover:text-white">
+            <a href="#contact-form" className="px-5 py-2 text-xs font-bold uppercase border border-neon-pink text-neon-pink rounded-lg shadow-neon-pink hover:bg-neon-pink hover:text-white transition-all">
               Заявка
             </a>
           </div>
@@ -179,7 +184,7 @@ export default function App() {
         )}
       </header>
 
-      {/* 2. HERO */}
+      {/* 2. HERO / ГЛАВНЫЙ БАННЕР */}
       <section className="relative py-20 px-4 max-w-7xl mx-auto text-center overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-neon-blue/15 rounded-full blur-[100px] -z-10"></div>
         <span className="inline-block px-4 py-1.5 mb-6 text-[10px] sm:text-xs font-bold uppercase border border-neon-pink text-neon-pink rounded-full bg-neon-pink/10 shadow-neon-pink">
@@ -266,7 +271,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. ЭТАПЫ */}
+      {/* 5. ЭТАПЫ РАБОТЫ */}
       <section id="steps" className="py-16 px-4 max-w-7xl mx-auto border-t border-slate-800/50 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           <div className="lg:col-span-1 space-y-8">
@@ -316,12 +321,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. ФУТЕР */}
+      {/* 7. ПОДВАЛ (FOOTER) */}
       <footer id="contacts" className="border-t border-slate-800/50 py-12 px-4 bg-cyber-dark/80 backdrop-blur-md scroll-mt-20">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 mb-12 text-slate-400">
           <div>
             <div className="flex items-center gap-3 mb-3">
-               <img src={logoImg} alt="Aesthetic Pro Logo" className="w-8 h-8 rounded-full border border-slate-700 shadow-neon-blue object-cover" />
+               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-8 h-8 rounded-full border border-slate-700 shadow-neon-blue object-cover" />
                <div className="text-xl font-black font-display text-neon-blue">AESTHETIC PRO</div>
             </div>
             <p className="text-xs text-slate-500 font-light mb-2">ООО "AESTHETIC PRO"</p>
@@ -341,7 +346,7 @@ export default function App() {
           </div>
         </div>
         <div className="max-w-7xl mx-auto pt-6 border-t border-slate-900 text-center text-xs text-slate-600 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p>© 2026 Aesthetic Pro. Все права защищены.</p>
+          <p>© Aesthetic Pro. Все права защищены.</p>
         </div>
       </footer>
     </div>
