@@ -1,5 +1,48 @@
 import React, { useState } from 'react';
 
+// === ОБНОВЛЕННЫЕ ДАННЫЕ ПОРТФОЛИО С ВАШИМИ ИЗОБРАЖЕНИЯМИ ===
+// Мы используем относительные пути. Предполагается, что вы положите картинки в папку `public/projects/`
+// Если вы используете внешние хостинги изображений, замените пути на полные ссылки.
+const portfolioProjects = [
+  {
+    title: "Выставочный стенд Uzbekistan Airports",
+    category: "ЭКСПО",
+    image: "/projects/uzbekistan_airports.jpg", // Ссылка на картинку image_5.png
+    desc: "Креативный дизайн и реализация эксклюзивного стенда для Uzbekistan Airports. Использование фирменных бирюзовых тонов, подвесных конструкций и интеграция макета самолета."
+  },
+  {
+    title: "Интерактивный стенд PAYNET",
+    category: "ЭКСПО",
+    image: "/projects/paynet_expo.jpg", // Ссылка на картинку image_6.png
+    desc: "Футуристичный стенд для PAYNET с яркой зеленой неоновой подсветкой, встроенными LED-экранами и выделенной зоной для презентации мобильного приложения."
+  },
+  {
+    title: "Экспозиция Big Family Group",
+    category: "ЭКСПО",
+    image: "/projects/big_family_group.jpg", // Ссылка на картинку image_9.png
+    desc: "Комплексное оформление выставочного пространства для Big Family Group. Деревянные текстуры, манекены и интеграция зоны ресепшн в единый стиль."
+  },
+  {
+    title: "Премиум Шоурум с LED-подсветкой",
+    category: "Шоурум",
+    image: "/projects/luxury_showroom.jpg", // Ссылка на картинку image_4.png
+    desc: "Проектирование и монтаж освещения для элитного шоурума. Использование линейной LED-подсветки, специальных стеллажей и оформление зон отдыха."
+  },
+  {
+    title: "Экстерьер Частного Особняка",
+    category: "Мебель",
+    image: "/projects/villa_exterior.jpg", // Ссылка на картинку image_7.png
+    desc: "Визуализация и реализация фасадного оформления и ландшафтного дизайна премиальной виллы. Интеграция зоны парковки и озеленения."
+  },
+  {
+    title: "Интерьер Обеденной Зоны Премиум-класса",
+    category: "Мебель",
+    image: "/projects/dining_interior.jpg", // Ссылка на картинку image_8.png
+    desc: "Проектирование элитного интерьера столовой зоны. Подбор эксклюзивной мебели, стеновых панелей и декоративного освещения с национальными мотивами."
+  }
+];
+
+// === ПОЛНЫЕ ДАННЫЕ ОБ УСЛУГАХ (ТОЧЬ-В-ТОЧЬ КОПИЯ СПИСКОВ С AESTE.UZ) ===
 const fullServices = [
   {
     title: "Реклама",
@@ -35,12 +78,13 @@ const fullServices = [
   }
 ];
 
+// === СТРАТЕГИЯ / ЭТАПЫ РАБОТЫ ===
 const stepsData = [
   { num: "01", title: "Уточняем задачу", desc: "Собираем вводные: цели, аудитория, площадки, сроки. Фиксируем ожидаемый результат и формат работ." },
   { num: "02", title: "Предлагаем концепцию", desc: "Готовим креативное направление и сценарий продвижения. Согласовываем смету, этапы и план запуска." },
   { num: "03", title: "Делаем дизайн и макеты", desc: "Разрабатываем визуальные материалы и тексты под выбранные каналы. Вносим правки и готовим финальные файлы." },
   { num: "04", title: "Запускаем и производим", desc: "Настраиваем рекламу, готовим печать/изготовление при необходимости, организуем монтаж и размещение." },
-  { num: "05", title: "Контролируем результат", desc: "Следим за качеством и показатели, оптимизируем по ходу. Передаём отчёт и рекомендации." }
+  { num: "05", title: "Контролируем результат", desc: "Следим за качеством и показателями, оптимизируем по ходу. Передаём отчёт и рекомендации." }
 ];
 
 const strengths = ["Широкий спектр услуг", "Индивидуальный подход", "Постоянная поддержка", "Современные технологии"];
@@ -48,7 +92,9 @@ const strengths = ["Широкий спектр услуг", "Индивидуа
 export default function App() {
   const [formData, setFormData] = useState({ name: '', phone: '' });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('Все');
 
+  // Функция отправки заявки в Telegram
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -81,6 +127,13 @@ export default function App() {
     { name: "Этапы", href: "#steps" },
     { name: "Контакты", href: "#contacts" },
   ];
+
+  // Фильтрация проектов
+  const filteredProjects = activeFilter === 'Все'
+    ? portfolioProjects
+    : portfolioProjects.filter(p => p.category === activeFilter);
+
+  const categories = ['Все', 'ЭКСПО', 'Шоурум', 'Мебель'];
 
   return (
     <div className="min-h-screen text-slate-200 selection:bg-neon-pink selection:text-white">
@@ -208,7 +261,57 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. СИЛЬНЫЕ СТОРОНЫ И ЭТАПЫ РАБОТЫ */}
+      {/* 4. ОБНОВЛЕННЫЙ БЛОК ПОРТФОЛИО (ВАШИ ПРОЕКТЫ) */}
+      <section id="portfolio" className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-800/50 scroll-mt-20">
+        <h2 className="text-2xl sm:text-4xl font-bold uppercase tracking-wider mb-4 text-center font-display">
+          Галерея <span className="text-neon-pink">Проектов</span>
+        </h2>
+        <p className="text-slate-400 text-center mb-12 max-w-2xl mx-auto text-sm sm:text-base font-light">
+          Реализованные нами эксклюзивные выставочные стенды, интерьеры и рекламные решения в Ташкенте.
+        </p>
+
+        {/* Фильтры портфолио */}
+        <div className="flex justify-center gap-3 mb-12 flex-wrap">
+          {categories.map(cat => (
+            <button
+              key={cat}
+              onClick={() => setActiveFilter(cat)}
+              className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border ${
+                activeFilter === cat 
+                  ? 'bg-neon-pink text-white border-neon-pink shadow-neon-pink' 
+                  : 'bg-slate-900 text-slate-400 border-slate-800 hover:border-neon-pink hover:text-neon-pink hover:shadow-neon-pink'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Сетка проектов (Grid) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project, idx) => (
+            <div key={idx} className="group rounded-2xl overflow-hidden border border-slate-800 bg-cyber-card backdrop-blur-xl hover:border-neon-blue/60 transition-all duration-300 hover:shadow-neon-blue">
+              <div className="h-60 sm:h-64 overflow-hidden relative">
+                <img 
+                  src={project.image} 
+                  alt={project.title} 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-neon-pink/10 border border-neon-pink text-neon-pink rounded-full shadow-neon-pink z-10">
+                  {project.category}
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-white font-display mb-3 group-hover:text-neon-blue transition-colors">{project.title}</h3>
+                <p className="text-sm text-slate-400 font-light leading-relaxed">{project.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. СИЛЬНЫЕ СТОРОНЫ И ЭТАПЫ РАБОТЫ */}
       <section id="steps" className="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto border-t border-slate-800/50 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12">
           <div className="lg:col-span-1 space-y-6 sm:space-y-8">
@@ -247,7 +350,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. ФОРМА ЗАЯВКИ */}
+      {/* 6. ФОРМА ЗАЯВКИ */}
       <section id="contact-form" className="py-16 sm:py-24 px-4 sm:px-6 max-w-3xl mx-auto scroll-mt-20">
         <div className="p-6 sm:p-14 rounded-3xl border border-neon-pink/50 bg-cyber-card backdrop-blur-2xl relative overflow-hidden shadow-neon-pink">
           <div className="absolute -top-40 -right-40 w-80 h-80 bg-neon-pink/15 rounded-full blur-[100px] pointer-events-none"></div>
@@ -294,7 +397,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 6. КОНТАКТЫ И ФУТЕР */}
+      {/* 7. КОНТАКТЫ И ФУТЕР */}
       <footer id="contacts" className="border-t border-slate-800/50 py-12 sm:py-16 px-4 sm:px-6 bg-cyber-dark/80 backdrop-blur-md text-slate-400 text-sm scroll-mt-20">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
           <div>
