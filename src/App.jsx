@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-// ИМПОРТ ИЗОБРАЖЕНИЙ (Убедись, что файлы лежат в src/assets/)
-// Логотип теперь импортируется как файл, чтобы Vite его видел
-
+// ИМПОРТ ИЗОБРАЖЕНИЙ ПРОЕКТОВ ИЗ src/assets/
 import uzbekistanImg from './assets/uzbekistan_airports.jpg';
 import paynetImg from './assets/paynet_expo.jpg';
 import bigFamilyImg from './assets/big_family_group.jpg';
@@ -10,13 +8,7 @@ import luxuryShowroomImg from './assets/luxury_showroom.jpg';
 import villaImg from './assets/villa_exterior.jpg';
 import diningImg from './assets/dining_interior.jpg';
 
-<img 
-  src="/logo.jpg" 
-  alt="Aesthetic Pro Logo" 
-  className="..."
-/>
-
-// СЛОВАРЬ ПЕРЕВОДОВ (С учетом Light/Dark Mode и цветов лого)
+// СЛОВАРЬ ПЕРЕВОДОВ (I18N)
 const translations = {
   ru: {
     topBarProd: "🏭 Собственное производство в Ташкенте",
@@ -179,9 +171,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('Все');
   const [lang, setLang] = useState('ru');
-  const [darkMode, setDarkMode] = useState(false); // ✅ Светлая тема по умолчанию
+  const [darkMode, setDarkMode] = useState(false); // Светлая тема по умолчанию
 
-  // ✅ Обработка переключения темы
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -221,10 +212,9 @@ export default function App() {
     : portfolioProjects.filter(p => p.category === activeFilter);
 
   return (
-    // ✅ Базовые цвета для Light и Dark режимов (основано на синем `#002157` логотипа)
     <div className="min-h-screen bg-slate-50 dark:bg-[#00102b] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-[#BDA06A] selection:text-black transition-colors duration-300">
       
-      {/* TOP INFOBAR WITH FIXED LAYOUT (NO OVERLAPPING EMAIL) */}
+      {/* TOP INFOBAR */}
       <div className="bg-[#002157] border-b border-[#BDA06A]/30 text-[11px] font-medium text-slate-200 py-2.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center">
@@ -239,7 +229,7 @@ export default function App() {
               aestheticpro2018@gmail.com
             </a>
 
-            {/* ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ (В ПОТОКЕ, НЕ ПЕРЕКРЫВАЕТ EMAIL) */}
+            {/* ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ */}
             <div className="flex items-center gap-1 bg-[#00102b]/60 border border-[#BDA06A]/40 rounded p-0.5 ml-2">
               <button 
                 onClick={() => setLang('ru')} 
@@ -268,15 +258,14 @@ export default function App() {
       <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-50/90 dark:bg-[#00102b]/90 border-b border-slate-200 dark:border-[#BDA06A]/30 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
           
-          {/* БОЛЬШОЕ КРУГЛОЕ ЛОГО */}
+          {/* ЛОГОТИП (Используем прямую ссылку из public/logo.jpg) */}
           <a href="#" className="flex items-center gap-4 group">
             <img 
-              src={logoImg} // ✅ Используем импортированный файл
+              src="/logo.jpg" 
               alt="Aesthetic Pro Logo" 
-              className="w-16 h-16 rounded-full border-2 border-[#BDA06A]/30 group-hover:border-[#BDA06A] transition-all duration-300 shadow-lg"
+              className="w-16 h-16 rounded-full border-2 border-[#BDA06A]/40 group-hover:border-[#BDA06A] transition-all duration-300 shadow-md object-cover"
             />
             <div>
-              {/* ✅ Цвета текста из логотипа */}
               <div className="text-xl sm:text-2xl font-black font-sans tracking-tight uppercase text-[#002157] dark:text-white transition-colors">
                 AESTHETIC <span className="text-[#BDA06A]">PRO</span>
               </div>
@@ -284,32 +273,31 @@ export default function App() {
             </div>
           </a>
 
-          {/* МЕНЮ НАВИГАЦИИ С ПЕРЕВОДОМ */}
+          {/* МЕНЮ НАВИГАЦИИ */}
           <nav className="hidden lg:flex space-x-7 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
-            {[t.nav.services, t.nav.advantages, t.nav.portfolio, t.nav.steps, t.nav.contacts].map((item, idx) => (
-              <a key={idx} href={`#${Object.keys(t.nav)[idx]}`} className="hover:text-[#BDA06A] dark:hover:text-[#BDA06A] transition-colors py-1">
-                {item}
-              </a>
-            ))}
+            <a href="#services" className="hover:text-[#BDA06A] transition-colors py-1">{t.nav.services}</a>
+            <a href="#advantages" className="hover:text-[#BDA06A] transition-colors py-1">{t.nav.advantages}</a>
+            <a href="#portfolio" className="hover:text-[#BDA06A] transition-colors py-1">{t.nav.portfolio}</a>
+            <a href="#steps" className="hover:text-[#BDA06A] transition-colors py-1">{t.nav.steps}</a>
+            <a href="#contacts" className="hover:text-[#BDA06A] transition-colors py-1">{t.nav.contacts}</a>
           </nav>
 
           <div className="hidden sm:flex items-center gap-5">
             <div className="text-right">
-              <a href="tel:+998 95 216 75 85" className="block text-base font-bold text-[#002157] dark:text-white transition-colors font-mono">
-                +998 (95) 216 75 85
+              <a href="tel:+998952247585" className="block text-base font-bold text-[#002157] dark:text-white transition-colors font-mono">
+                +998 (95) 224 75 85
               </a>
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">{t.dept}</span>
             </div>
 
-            {/* ✅ КНОПКА ЗАКАЗА: Акцентный золотой */}
             <a href="#contact-form" className="px-5 py-3 text-xs font-bold uppercase tracking-wider bg-[#BDA06A] hover:bg-[#a28a5a] text-black rounded transition-all shadow-md">
               {t.btnOrder}
             </a>
 
-            {/* ✅ ПЕРЕКЛЮЧАТЕЛЬ СВЕТЛОЙ И ТЕМНОЙ ТЕМЫ */}
+            {/* ПЕРЕКЛЮЧАТЕЛЬ СВЕТЛОЙ / ТЕМНОЙ ТЕМЫ */}
             <button 
               onClick={() => setDarkMode(!darkMode)} 
-              className="p-2.5 rounded-full border border-slate-300 dark:border-[#BDA06A]/40 text-slate-500 dark:text-[#BDA06A] hover:bg-slate-100 dark:hover:bg-[#BDA06A]/10 transition-colors"
+              className="p-2.5 rounded-full border border-slate-300 dark:border-[#BDA06A]/40 text-slate-600 dark:text-[#BDA06A] hover:bg-slate-100 dark:hover:bg-[#BDA06A]/10 transition-colors"
               title={darkMode ? "Включить светлую тему" : "Включить темную тему"}
             >
               {darkMode ? (
@@ -333,9 +321,11 @@ export default function App() {
 
         {mobileMenuOpen && (
           <div className="lg:hidden bg-slate-100 dark:bg-[#12151b] border-b border-slate-200 dark:border-[#BDA06A]/30 px-6 py-6 space-y-4">
-            {[t.nav.services, t.nav.advantages, t.nav.portfolio, t.nav.steps, t.nav.contacts].map((item, idx) => (
-              <a key={idx} href={`#${Object.keys(t.nav)[idx]}`} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{item}</a>
-            ))}
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{t.nav.services}</a>
+            <a href="#advantages" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{t.nav.advantages}</a>
+            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{t.nav.portfolio}</a>
+            <a href="#steps" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{t.nav.steps}</a>
+            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{t.nav.contacts}</a>
             <a href="#contact-form" onClick={() => setMobileMenuOpen(false)} className="block text-center py-3 text-xs font-bold uppercase bg-[#BDA06A] text-black rounded">
               {t.btnOrder}
             </a>
@@ -362,11 +352,11 @@ export default function App() {
           {t.heroDesc}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4hero.stats.">
+        <div className="flex flex-col sm:flex-row gap-4">
           <a href="#contact-form" className="px-8 py-4 bg-[#BDA06A] hover:bg-[#a28a5a] text-black font-extrabold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             {t.btnOrderHero}
           </a>
-          <a href="#portfolio" className="px-8 py-4 border border-slate-300 dark:border-[#BDA06A]/40 text-slate-700 dark:text-slate-200 hover:border-[#D4AF37] hover:text-[#D4AF37] font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
+          <a href="#portfolio" className="px-8 py-4 border border-slate-300 dark:border-[#BDA06A]/40 text-slate-700 dark:text-slate-200 hover:border-[#BDA06A] hover:text-[#BDA06A] font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             {t.btnProjects}
           </a>
         </div>
@@ -394,7 +384,7 @@ export default function App() {
               <div>
                 <div className="flex justify-between items-start mb-6">
                   <span className="text-4xl p-3 bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 rounded">{service.icon}</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A]/10 text-[#D4AF37] border border-[#BDA06A]/30 rounded">
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A]/10 text-[#BDA06A] border border-[#BDA06A]/30 rounded">
                     {service.badge}
                   </span>
                 </div>
@@ -411,7 +401,7 @@ export default function App() {
                   </ul>
                 </div>
               </div>
-              <a href="#contact-form" className="inline-flex items-center gap-2 text-xs font-bold uppercase text-[#D4AF37] hover:text-[#a28a5a] transition-colors pt-2">
+              <a href="#contact-form" className="inline-flex items-center gap-2 text-xs font-bold uppercase text-[#BDA06A] hover:text-[#a28a5a] transition-colors pt-2">
                 {t.btnOrder} <span>→</span>
               </a>
             </div>
@@ -452,8 +442,8 @@ export default function App() {
                 onClick={() => setActiveFilter(cat)}
                 className={`px-4 py-2 rounded text-xs font-bold uppercase transition-all border ${
                   activeFilter === cat 
-                    ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-extrabold shadow' 
-                    : 'bg-white dark:bg-[#0a0c0f] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#D4AF37]/50 hover:text-[#BDA06A]'
+                    ? 'bg-[#BDA06A] text-black border-[#BDA06A] font-extrabold shadow' 
+                    : 'bg-white dark:bg-[#0a0c0f] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#BDA06A]/50 hover:text-[#BDA06A]'
                 }`}
               >
                 {t.catsMap[cat]}
@@ -467,12 +457,12 @@ export default function App() {
             <div key={idx} className="group bg-slate-100 dark:bg-[#12151b] border border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#BDA06A]/60 transition-all rounded overflow-hidden shadow-sm hover:shadow-lg">
               <div className="h-64 overflow-hidden relative">
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A]/90 text-black border border-[#D4AF37] rounded shadow-md">
+                <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A] text-black border border-[#BDA06A] rounded shadow-md">
                   {t.catsMap[project.category] || project.category}
                 </span>
               </div>
               <div className="p-6">
-                <div className="text-xs font-mono font-semibold text-[#D4AF37] mb-2">{project.stats}</div>
+                <div className="text-xs font-mono font-semibold text-[#BDA06A] mb-2">{project.stats}</div>
                 <h3 className="text-xl font-bold text-[#002157] dark:text-white uppercase mb-3 group-hover:text-[#BDA06A] transition-colors leading-tight">{project.title}</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 font-normal leading-relaxed">{project.desc}</p>
               </div>
@@ -572,12 +562,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer id="contacts" className="border-t border-slate-200 dark:border-[#BDA06A]/30 bg-[#00102b] py-16 px-4 text-slate-200 text-xs mt-10">
+      {/* FOOTER & MAP (ТОЧНЫЙ АДРЕС ТАШКЕНТ) */}
+      <footer id="contacts" className="border-t border-slate-200 dark:border-[#BDA06A]/30 bg-[#00102b] py-16 px-4 text-slate-200 text-xs">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-               <img src={logoImg} alt="Aesthetic Pro Logo" className="w-14 h-14 rounded-full border-2 border-[#BDA06A]/60 object-cover" />
+               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-14 h-14 rounded-full border-2 border-[#BDA06A]/60 object-cover" />
                <div className="text-xl font-black font-sans uppercase text-white">AESTHETIC <span className="text-[#BDA06A]">PRO</span></div>
             </div>
             <p className="text-slate-200 leading-relaxed font-normal">
@@ -594,9 +584,11 @@ export default function App() {
           </div>
           <div>
             <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#BDA06A]/40 pb-2.5">Локация</h4>
-            <p className="text-slate-100 mb-3.5 leading-relaxed">г. Ташкент, Чиланзарский район, массив Чиланзар, 2-й квартал, д. 15</p>
-            <a href="https://yandex.uz/maps/-/CDuXuM2C" target="_blank" rel="noreferrer" className="text-[#BDA06A] hover:underline font-semibold flex items-center gap-1.5">
-              Открыть на Яндекс Картах →
+            <p className="text-slate-100 mb-3.5 leading-relaxed">
+              📍 Узбекистан, г. Ташкент, Чиланзарский район, массив Чиланзар, 2-й квартал, д. 15
+            </p>
+            <a href="https://yandex.uz/maps/10335/tashkent/?ll=69.2133%2C41.2827&z=16" target="_blank" rel="noreferrer" className="text-[#BDA06A] hover:underline font-semibold flex items-center gap-1.5">
+              Открыть на Яндекс Картах (Ташкент) →
             </a>
           </div>
           <div>
@@ -607,6 +599,19 @@ export default function App() {
               <li>Лицензированный монтаж</li>
             </ul>
           </div>
+        </div>
+
+        {/* ИНТЕРАКТИВНАЯ КАРТА ЯНДЕКС (ТАШКЕНТ) */}
+        <div className="max-w-7xl mx-auto mb-12 rounded-xl overflow-hidden border border-[#BDA06A]/30 shadow-lg">
+          <iframe 
+            title="Яндекс Карта Ташкент Чиланзар"
+            src="https://yandex.ru/map-widget/v1/?ll=69.2133%2C41.2827&z=15&pt=69.2133,41.2827,pm2rdm" 
+            width="100%" 
+            height="300" 
+            style={{ border: 0 }} 
+            allowFullScreen={true} 
+            loading="lazy"
+          ></iframe>
         </div>
 
         <div className="max-w-7xl mx-auto pt-8 border-t border-[#BDA06A]/30 flex justify-between items-center text-slate-300 font-normal">
