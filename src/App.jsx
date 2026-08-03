@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-// Импорт изображений проектов из src/assets/
+// ИМПОРТ ИЗОБРАЖЕНИЙ (Убедись, что файлы лежат в src/assets/)
+// Логотип теперь импортируется как файл, чтобы Vite его видел
+import logoImg from './assets/logo.jpg'; 
+
 import uzbekistanImg from './assets/uzbekistan_airports.jpg';
 import paynetImg from './assets/paynet_expo.jpg';
 import bigFamilyImg from './assets/big_family_group.jpg';
@@ -8,7 +11,7 @@ import luxuryShowroomImg from './assets/luxury_showroom.jpg';
 import villaImg from './assets/villa_exterior.jpg';
 import diningImg from './assets/dining_interior.jpg';
 
-// СЛОВАРЬ ПЕРЕВОДОВ (I18N)
+// СЛОВАРЬ ПЕРЕВОДОВ (С учетом Light/Dark Mode и цветов лого)
 const translations = {
   ru: {
     topBarProd: "🏭 Собственное производство в Ташкенте",
@@ -171,6 +174,16 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('Все');
   const [lang, setLang] = useState('ru');
+  const [darkMode, setDarkMode] = useState(false); // ✅ Светлая тема по умолчанию
+
+  // ✅ Обработка переключения темы
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   const t = translations[lang];
 
@@ -203,10 +216,11 @@ export default function App() {
     : portfolioProjects.filter(p => p.category === activeFilter);
 
   return (
-    <div className="min-h-screen bg-[#0a0c0f] text-slate-100 font-sans antialiased selection:bg-[#D4AF37] selection:text-black">
+    // ✅ Базовые цвета для Light и Dark режимов (основано на синем `#002157` логотипа)
+    <div className="min-h-screen bg-slate-50 dark:bg-[#00102b] text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-[#BDA06A] selection:text-black transition-colors duration-300">
       
-      {/* TOP INFOBAR */}
-      <div className="bg-[#050608] border-b border-[#1e232d] text-[11px] font-semibold text-slate-400 py-2.5 px-4">
+      {/* TOP INFOBAR WITH FIXED LAYOUT (NO OVERLAPPING EMAIL) */}
+      <div className="bg-[#002157] border-b border-[#BDA06A]/30 text-[11px] font-medium text-slate-200 py-2.5 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-4 sm:gap-6 flex-wrap justify-center">
             <span>{t.topBarProd}</span>
@@ -216,27 +230,27 @@ export default function App() {
 
           <div className="flex items-center gap-4 sm:gap-6">
             <span className="hidden sm:inline">{t.schedule}</span>
-            <a href="mailto:aestheticpro2018@gmail.com" className="hover:text-[#D4AF37] transition-colors text-slate-300">
+            <a href="mailto:aestheticpro2018@gmail.com" className="hover:text-[#BDA06A] transition-colors text-slate-100">
               aestheticpro2018@gmail.com
             </a>
 
-            {/* ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ */}
-            <div className="flex items-center gap-1 bg-[#12151b] border border-[#232936] rounded p-0.5 ml-2">
+            {/* ЯЗЫКОВОЙ ПЕРЕКЛЮЧАТЕЛЬ (В ПОТОКЕ, НЕ ПЕРЕКРЫВАЕТ EMAIL) */}
+            <div className="flex items-center gap-1 bg-[#00102b]/60 border border-[#BDA06A]/40 rounded p-0.5 ml-2">
               <button 
                 onClick={() => setLang('ru')} 
-                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'ru' ? 'bg-[#D4AF37] text-black shadow' : 'hover:bg-[#1a1f29] text-slate-300'}`}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'ru' ? 'bg-[#BDA06A] text-black shadow-md' : 'hover:bg-black/30 text-slate-200'}`}
               >
                 🇷🇺 RU
               </button>
               <button 
                 onClick={() => setLang('uz')} 
-                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'uz' ? 'bg-[#D4AF37] text-black shadow' : 'hover:bg-[#1a1f29] text-slate-300'}`}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'uz' ? 'bg-[#BDA06A] text-black shadow-md' : 'hover:bg-black/30 text-slate-200'}`}
               >
                 🇺🇿 UZ
               </button>
               <button 
                 onClick={() => setLang('en')} 
-                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'en' ? 'bg-[#D4AF37] text-black shadow' : 'hover:bg-[#1a1f29] text-slate-300'}`}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${lang === 'en' ? 'bg-[#BDA06A] text-black shadow-md' : 'hover:bg-black/30 text-slate-200'}`}
               >
                 🇬🇧 EN
               </button>
@@ -246,46 +260,62 @@ export default function App() {
       </div>
 
       {/* HEADER */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#0a0c0f]/90 border-b border-[#1e232d] shadow-2xl">
+      <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-50/90 dark:bg-[#00102b]/90 border-b border-slate-200 dark:border-[#BDA06A]/30 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
           
           {/* БОЛЬШОЕ КРУГЛОЕ ЛОГО */}
           <a href="#" className="flex items-center gap-4 group">
             <img 
-              src="/logo.jpg" 
+              src={logoImg} // ✅ Используем импортированный файл
               alt="Aesthetic Pro Logo" 
-              className="w-16 h-16 rounded-full border-2 border-[#D4AF37]/60 object-cover group-hover:border-[#D4AF37] transition-all duration-300 shadow-xl shadow-[#D4AF37]/10"
+              className="w-16 h-16 rounded-full border-2 border-[#BDA06A]/30 group-hover:border-[#BDA06A] transition-all duration-300 shadow-lg"
             />
             <div>
-              <div className="text-xl sm:text-2xl font-black font-mono tracking-wider uppercase text-white group-hover:text-[#D4AF37] transition-colors">
-                AESTHETIC<span className="text-[#D4AF37]">PRO</span>
+              {/* ✅ Цвета текста из логотипа */}
+              <div className="text-xl sm:text-2xl font-black font-sans tracking-tight uppercase text-[#002157] dark:text-white transition-colors">
+                AESTHETIC <span className="text-[#BDA06A]">PRO</span>
               </div>
-              <div className="text-[9px] uppercase tracking-widest text-slate-400 font-medium">Production & Expo Group</div>
+              <div className="text-[9px] uppercase tracking-widest text-slate-500 dark:text-slate-400 font-medium">Production & Expo Group</div>
             </div>
           </a>
 
-          {/* МЕНЮ НАВИГАЦИИ */}
-          <nav className="hidden lg:flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-300">
-            <a href="#services" className="hover:text-[#D4AF37] transition-colors py-1 border-b-2 border-transparent hover:border-[#D4AF37]">{t.nav.services}</a>
-            <a href="#advantages" className="hover:text-[#D4AF37] transition-colors py-1 border-b-2 border-transparent hover:border-[#D4AF37]">{t.nav.advantages}</a>
-            <a href="#portfolio" className="hover:text-[#D4AF37] transition-colors py-1 border-b-2 border-transparent hover:border-[#D4AF37]">{t.nav.portfolio}</a>
-            <a href="#steps" className="hover:text-[#D4AF37] transition-colors py-1 border-b-2 border-transparent hover:border-[#D4AF37]">{t.nav.steps}</a>
-            <a href="#contacts" className="hover:text-[#D4AF37] transition-colors py-1 border-b-2 border-transparent hover:border-[#D4AF37]">{t.nav.contacts}</a>
+          {/* МЕНЮ НАВИГАЦИИ С ПЕРЕВОДОМ */}
+          <nav className="hidden lg:flex space-x-7 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
+            {[t.nav.services, t.nav.advantages, t.nav.portfolio, t.nav.steps, t.nav.contacts].map((item, idx) => (
+              <a key={idx} href={`#${Object.keys(t.nav)[idx]}`} className="hover:text-[#BDA06A] dark:hover:text-[#BDA06A] transition-colors py-1">
+                {item}
+              </a>
+            ))}
           </nav>
 
           <div className="hidden sm:flex items-center gap-5">
             <div className="text-right">
-              <a href="tel:+998952247585" className="block text-base font-bold text-white hover:text-[#D4AF37] transition-colors font-mono">
+              <a href="tel:+998952247585" className="block text-base font-bold text-[#002157] dark:text-white transition-colors font-mono">
                 +998 (95) 224 75 85
               </a>
-              <span className="text-[10px] text-slate-400 uppercase tracking-wider">{t.dept}</span>
+              <span className="text-[10px] text-slate-500 uppercase tracking-wider">{t.dept}</span>
             </div>
-            <a href="#contact-form" className="px-5 py-3 text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] hover:from-[#c2a032] hover:to-[#e3d59b] text-black rounded font-bold transition-all shadow-lg shadow-[#D4AF37]/20">
+
+            {/* ✅ КНОПКА ЗАКАЗА: Акцентный золотой */}
+            <a href="#contact-form" className="px-5 py-3 text-xs font-bold uppercase tracking-wider bg-[#BDA06A] hover:bg-[#a28a5a] text-black rounded transition-all shadow-md">
               {t.btnOrder}
             </a>
+
+            {/* ✅ ПЕРЕКЛЮЧАТЕЛЬ СВЕТЛОЙ И ТЕМНОЙ ТЕМЫ */}
+            <button 
+              onClick={() => setDarkMode(!darkMode)} 
+              className="p-2.5 rounded-full border border-slate-300 dark:border-[#BDA06A]/40 text-slate-500 dark:text-[#BDA06A] hover:bg-slate-100 dark:hover:bg-[#BDA06A]/10 transition-colors"
+              title={darkMode ? "Включить светлую тему" : "Включить темную тему"}
+            >
+              {darkMode ? (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+              ) : (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+              )}
+            </button>
           </div>
 
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden p-2 text-slate-300 hover:text-[#D4AF37]">
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="lg:hidden p-2 text-[#002157] dark:text-[#BDA06A]">
             <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {mobileMenuOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -297,13 +327,11 @@ export default function App() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#12151b] border-b border-[#1e232d] px-6 py-6 space-y-4">
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-300 hover:text-[#D4AF37]">{t.nav.services}</a>
-            <a href="#advantages" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-300 hover:text-[#D4AF37]">{t.nav.advantages}</a>
-            <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-300 hover:text-[#D4AF37]">{t.nav.portfolio}</a>
-            <a href="#steps" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-300 hover:text-[#D4AF37]">{t.nav.steps}</a>
-            <a href="#contacts" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-300 hover:text-[#D4AF37]">{t.nav.contacts}</a>
-            <a href="#contact-form" onClick={() => setMobileMenuOpen(false)} className="block text-center py-3 text-xs font-bold uppercase bg-[#D4AF37] text-black rounded">
+          <div className="lg:hidden bg-slate-100 dark:bg-[#12151b] border-b border-slate-200 dark:border-[#BDA06A]/30 px-6 py-6 space-y-4">
+            {[t.nav.services, t.nav.advantages, t.nav.portfolio, t.nav.steps, t.nav.contacts].map((item, idx) => (
+              <a key={idx} href={`#${Object.keys(t.nav)[idx]}`} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase text-slate-700 dark:text-slate-300 hover:text-[#BDA06A]">{item}</a>
+            ))}
+            <a href="#contact-form" onClick={() => setMobileMenuOpen(false)} className="block text-center py-3 text-xs font-bold uppercase bg-[#BDA06A] text-black rounded">
               {t.btnOrder}
             </a>
           </div>
@@ -312,73 +340,73 @@ export default function App() {
 
       {/* HERO SECTION */}
       <section className="relative py-20 lg:py-28 px-4 max-w-7xl mx-auto overflow-hidden">
-        <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl -z-10"></div>
-        
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-8 border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37] rounded text-xs font-bold uppercase tracking-widest">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse"></span>
+        <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#002157]/5 dark:bg-[#BDA06A]/5 rounded-full blur-3xl -z-10"></div>
+
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-8 border border-[#002157]/20 dark:border-[#BDA06A]/30 bg-slate-100 dark:bg-[#BDA06A]/10 text-[#002157] dark:text-[#BDA06A] rounded text-xs font-bold uppercase tracking-widest">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#BDA06A] animate-pulse"></span>
           {t.badgeHero}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-white max-w-5xl leading-tight mb-8">
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight text-[#002157] dark:text-white max-w-5xl leading-tight mb-8">
           {t.heroTitle1}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F3E5AB] via-[#D4AF37] to-[#AA7C11]">{t.heroTitle2}</span>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#AA7C11] via-[#BDA06A] to-[#F3E5AB]">{t.heroTitle2}</span>
           {t.heroTitle3}
         </h1>
 
-        <p className="text-slate-300 text-base sm:text-xl max-w-3xl leading-relaxed mb-10 font-normal">
+        <p className="text-slate-700 dark:text-slate-300 text-base sm:text-xl max-w-3xl leading-relaxed mb-10">
           {t.heroDesc}
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4">
-          <a href="#contact-form" className="px-8 py-4 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] hover:from-[#c2a032] hover:to-[#e3d59b] text-black font-extrabold rounded text-xs sm:text-sm uppercase tracking-widest transition-all shadow-xl shadow-[#D4AF37]/15 text-center">
+        <div className="flex flex-col sm:flex-row gap-4hero.stats.">
+          <a href="#contact-form" className="px-8 py-4 bg-[#BDA06A] hover:bg-[#a28a5a] text-black font-extrabold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             {t.btnOrderHero}
           </a>
-          <a href="#portfolio" className="px-8 py-4 bg-[#12151b] border border-[#2a303d] hover:border-[#D4AF37] text-slate-200 hover:text-white font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
+          <a href="#portfolio" className="px-8 py-4 border border-slate-300 dark:border-[#BDA06A]/40 text-slate-700 dark:text-slate-200 hover:border-[#D4AF37] hover:text-[#D4AF37] font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             {t.btnProjects}
           </a>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-[#1e232d]">
+        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-slate-200 dark:border-[#BDA06A]/20">
           {t.stats.map((s, idx) => (
             <div key={idx}>
-              <div className="text-3xl sm:text-4xl font-black font-mono text-[#D4AF37] mb-1">{s.val}</div>
-              <div className="text-xs text-slate-400 uppercase tracking-wider font-medium">{s.label}</div>
+              <div className="text-3xl sm:text-4xl font-black font-mono text-[#002157] dark:text-[#BDA06A] mb-1">{s.val}</div>
+              <div className="text-xs text-slate-600 dark:text-slate-400 uppercase tracking-wider font-medium">{s.label}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-20 px-4 max-w-7xl mx-auto border-t border-[#1e232d] scroll-mt-20">
+      <section id="services" className="py-20 px-4 max-w-7xl mx-auto border-t border-slate-200 dark:border-[#BDA06A]/20 scroll-mt-20">
         <div className="mb-14">
-          <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest mb-2">{t.servicesSub}</div>
-          <h2 className="text-2xl sm:text-4xl font-black uppercase text-white">{t.servicesTitle}</h2>
+          <div className="text-xs font-bold text-[#BDA06A] uppercase tracking-widest mb-2">{t.servicesSub}</div>
+          <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#002157] dark:text-white">{t.servicesTitle}</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {fullServices.map((service, idx) => (
-            <div key={idx} className="p-8 rounded-lg bg-[#12151b] border border-[#1e232d] hover:border-[#D4AF37]/70 transition-all flex flex-col justify-between group hover:shadow-xl hover:shadow-[#D4AF37]/5">
+            <div key={idx} className="p-8 rounded-lg bg-slate-100 dark:bg-[#12151b] border border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#BDA06A]/70 transition-all flex flex-col justify-between group shadow-sm hover:shadow-lg dark:hover:shadow-[#BDA06A]/5">
               <div>
                 <div className="flex justify-between items-start mb-6">
-                  <span className="text-4xl p-3 bg-[#0a0c0f] border border-[#1e232d] rounded group-hover:border-[#D4AF37]/40 transition-colors">{service.icon}</span>
-                  <span className="px-3 py-1 text-[10px] font-bold uppercase bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 rounded">
+                  <span className="text-4xl p-3 bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 rounded">{service.icon}</span>
+                  <span className="px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A]/10 text-[#D4AF37] border border-[#BDA06A]/30 rounded">
                     {service.badge}
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white uppercase mb-3 group-hover:text-[#D4AF37] transition-colors">{service.title}</h3>
-                <p className="text-sm text-slate-400 mb-6">{service.desc}</p>
-                <div className="border-t border-[#1e232d] pt-4 mb-6">
-                  <ul className="space-y-2 text-xs text-slate-300">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#002157] dark:text-white uppercase mb-3 group-hover:text-[#BDA06A] transition-colors">{service.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">{service.desc}</p>
+                <div className="border-t border-slate-200 dark:border-[#BDA06A]/20 pt-4 mb-6">
+                  <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
                     {service.items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-[#D4AF37] font-bold">✓</span>
+                        <span className="text-[#BDA06A] font-bold">✓</span>
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               </div>
-              <a href="#contact-form" className="inline-flex items-center gap-2 text-xs font-bold uppercase text-[#D4AF37] hover:text-[#f3e5ab] transition-colors">
+              <a href="#contact-form" className="inline-flex items-center gap-2 text-xs font-bold uppercase text-[#D4AF37] hover:text-[#a28a5a] transition-colors pt-2">
                 {t.btnOrder} <span>→</span>
               </a>
             </div>
@@ -387,40 +415,40 @@ export default function App() {
       </section>
 
       {/* ADVANTAGES */}
-      <section id="advantages" className="py-20 px-4 max-w-7xl mx-auto border-t border-[#1e232d] scroll-mt-20">
+      <section id="advantages" className="py-20 px-4 max-w-7xl mx-auto border-t border-slate-200 dark:border-[#BDA06A]/20 scroll-mt-20">
         <div className="mb-14 text-center max-w-3xl mx-auto">
-          <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest mb-2">{t.advSub}</div>
-          <h2 className="text-2xl sm:text-4xl font-black uppercase text-white">{t.advTitle}</h2>
+          <div className="text-xs font-bold text-[#BDA06A] uppercase tracking-widest mb-2">{t.advSub}</div>
+          <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#002157] dark:text-white">{t.advTitle}</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {advantages.map((adv) => (
-            <div key={adv.num} className="p-6 bg-[#12151b] border border-[#1e232d] rounded hover:border-[#D4AF37]/40 transition-all">
-              <div className="text-4xl font-black font-mono text-[#D4AF37]/40 mb-4">{adv.num}</div>
-              <h3 className="text-lg font-bold text-white mb-3 uppercase">{adv.title}</h3>
-              <p className="text-xs text-slate-400">{adv.desc}</p>
+            <div key={adv.num} className="p-6 bg-slate-100 dark:bg-[#12151b] border border-slate-200 dark:border-[#BDA06A]/30 rounded hover:border-[#BDA06A]/50 transition-all shadow-sm">
+              <div className="text-4xl font-black font-mono text-[#002157]/20 dark:text-[#BDA06A]/30 mb-4">{adv.num}</div>
+              <h3 className="text-lg font-bold text-[#002157] dark:text-white mb-3 uppercase">{adv.title}</h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400">{adv.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* PORTFOLIO */}
-      <section id="portfolio" className="py-20 px-4 max-w-7xl mx-auto border-t border-[#1e232d] scroll-mt-20">
+      <section id="portfolio" className="py-20 px-4 max-w-7xl mx-auto border-t border-slate-200 dark:border-[#BDA06A]/20 scroll-mt-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest mb-2">{t.portSub}</div>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase text-white">{t.portTitle}</h2>
+            <div className="text-xs font-bold text-[#BDA06A] uppercase tracking-widest mb-2">{t.portSub}</div>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#002157] dark:text-white">{t.portTitle}</h2>
           </div>
           
-          <div className="flex gap-2 flex-wrap">
+          <div className="flex gap-2.5 flex-wrap justify-start">
             {['Все', 'ЭКСПО', 'Шоурумы', 'Мебель', 'Архитектура'].map(cat => (
               <button 
                 key={cat} 
                 onClick={() => setActiveFilter(cat)}
                 className={`px-4 py-2 rounded text-xs font-bold uppercase transition-all border ${
                   activeFilter === cat 
-                    ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-extrabold' 
-                    : 'bg-[#0a0c0f] text-slate-400 border-[#1e232d] hover:border-[#D4AF37]/40 hover:text-white'
+                    ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-extrabold shadow' 
+                    : 'bg-white dark:bg-[#0a0c0f] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#D4AF37]/50 hover:text-[#BDA06A]'
                 }`}
               >
                 {t.catsMap[cat]}
@@ -431,17 +459,17 @@ export default function App() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project, idx) => (
-            <div key={idx} className="group bg-[#12151b] border border-[#1e232d] hover:border-[#D4AF37]/50 transition-all rounded overflow-hidden shadow-lg">
+            <div key={idx} className="group bg-slate-100 dark:bg-[#12151b] border border-slate-200 dark:border-[#BDA06A]/30 hover:border-[#BDA06A]/60 transition-all rounded overflow-hidden shadow-sm hover:shadow-lg">
               <div className="h-64 overflow-hidden relative">
                 <img src={project.image} alt={project.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase bg-black/80 text-[#D4AF37] border border-[#D4AF37]/40 rounded backdrop-blur-md">
+                <span className="absolute top-4 right-4 px-3 py-1 text-[10px] font-bold uppercase bg-[#BDA06A]/90 text-black border border-[#D4AF37] rounded shadow-md">
                   {t.catsMap[project.category] || project.category}
                 </span>
               </div>
               <div className="p-6">
                 <div className="text-xs font-mono font-semibold text-[#D4AF37] mb-2">{project.stats}</div>
-                <h3 className="text-xl font-bold text-white uppercase mb-3 group-hover:text-[#D4AF37] transition-colors">{project.title}</h3>
-                <p className="text-xs text-slate-400">{project.desc}</p>
+                <h3 className="text-xl font-bold text-[#002157] dark:text-white uppercase mb-3 group-hover:text-[#BDA06A] transition-colors leading-tight">{project.title}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 font-normal leading-relaxed">{project.desc}</p>
               </div>
             </div>
           ))}
@@ -449,21 +477,21 @@ export default function App() {
       </section>
 
       {/* STEPS */}
-      <section id="steps" className="py-20 px-4 max-w-7xl mx-auto border-t border-[#1e232d] scroll-mt-20">
+      <section id="steps" className="py-20 px-4 max-w-7xl mx-auto border-t border-slate-200 dark:border-[#BDA06A]/20 scroll-mt-20">
         <div className="mb-14 text-center max-w-3xl mx-auto">
-          <div className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest mb-2">{t.stepsSub}</div>
-          <h2 className="text-2xl sm:text-4xl font-black uppercase text-white">{t.stepsTitle}</h2>
+          <div className="text-xs font-bold text-[#BDA06A] uppercase tracking-widest mb-2">{t.stepsSub}</div>
+          <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#002157] dark:text-white">{t.stepsTitle}</h2>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 max-w-5xl mx-auto">
           {stepsData.map((step) => (
-            <div key={step.num} className="p-6 rounded bg-[#12151b] border border-[#1e232d] hover:border-[#D4AF37]/40 transition-all flex flex-col md:flex-row md:items-center gap-6">
-              <div className="text-3xl font-black font-mono text-[#D4AF37] bg-[#0a0c0f] border border-[#1e232d] w-16 h-16 rounded flex items-center justify-center flex-shrink-0">
+            <div key={step.num} className="p-6 rounded bg-slate-100 dark:bg-[#12151b] border border-slate-200 dark:border-[#BDA06A]/30 flex flex-col md:flex-row md:items-center gap-6 shadow-sm hover:border-[#BDA06A]/40 transition-all duration-300">
+              <div className="text-3xl font-black font-mono text-[#002157] dark:text-[#BDA06A] bg-white dark:bg-[#0a0c0f] border border-slate-200 dark:border-[#BDA06A]/30 w-16 h-16 rounded flex items-center justify-center flex-shrink-0 shadow-inner">
                 {step.num}
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white uppercase mb-1">{step.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-400">{step.desc}</p>
+                <h3 className="text-lg font-bold text-[#002157] dark:text-white uppercase mb-1">{step.title}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-normal leading-relaxed">{step.desc}</p>
               </div>
             </div>
           ))}
@@ -472,57 +500,57 @@ export default function App() {
 
       {/* CONTACT FORM */}
       <section id="contact-form" className="py-20 px-4 max-w-4xl mx-auto scroll-mt-20">
-        <div className="p-8 sm:p-12 rounded-lg border border-[#D4AF37]/50 bg-[#12151b] shadow-2xl shadow-[#D4AF37]/5">
-          <div className="mb-8">
-            <span className="text-xs font-bold text-[#D4AF37] uppercase tracking-widest">{t.formSub}</span>
-            <h2 className="text-2xl sm:text-4xl font-black uppercase text-white mt-1">{t.formTitle}</h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-2">{t.formDesc}</p>
+        <div className="p-8 sm:p-12 rounded-xl border-2 border-[#BDA06A] bg-white dark:bg-[#12151b] shadow-2xl shadow-[#BDA06A]/10">
+          <div className="mb-10 text-center">
+            <span className="text-xs font-bold text-[#BDA06A] uppercase tracking-widest">{t.formSub}</span>
+            <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#002157] dark:text-white mt-2 leading-tight">{t.formTitle}</h2>
+            <p className="text-xs sm:text-base text-slate-600 dark:text-slate-400 mt-3 font-normal">{t.formDesc}</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs uppercase font-bold text-slate-300 mb-2">{t.nameLabel}</label>
+                <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-300 mb-2.5">{t.nameLabel}</label>
                 <input 
                   type="text" 
                   required 
                   value={formData.name} 
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
-                  className="w-full px-4 py-3.5 rounded bg-[#090b0e] border border-[#1e232d] text-white focus:outline-none focus:border-[#D4AF37] text-sm" 
+                  className="w-full px-4 py-3.5 rounded bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 focus:border-[#BDA06A] transition-colors text-slate-800 dark:text-white text-sm focus:ring-1 focus:ring-[#BDA06A]" 
                   placeholder="Константин" 
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase font-bold text-slate-300 mb-2">{t.phoneLabel}</label>
+                <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-300 mb-2.5">{t.phoneLabel}</label>
                 <input 
                   type="tel" 
                   required 
                   value={formData.phone} 
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })} 
-                  className="w-full px-4 py-3.5 rounded bg-[#090b0e] border border-[#1e232d] text-white focus:outline-none focus:border-[#D4AF37] text-sm font-mono" 
+                  className="w-full px-4 py-3.5 rounded bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 focus:border-[#BDA06A] transition-colors text-slate-800 dark:text-white text-sm font-mono focus:ring-1 focus:ring-[#BDA06A]" 
                   placeholder="+998 (90) 123-45-67" 
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-xs uppercase font-bold text-slate-300 mb-2">{t.companyLabel}</label>
+                <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-300 mb-2.5">{t.companyLabel}</label>
                 <input 
                   type="text" 
                   value={formData.company} 
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })} 
-                  className="w-full px-4 py-3.5 rounded bg-[#090b0e] border border-[#1e232d] text-white focus:outline-none focus:border-[#D4AF37] text-sm" 
+                  className="w-full px-4 py-3.5 rounded bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 focus:border-[#BDA06A] transition-colors text-slate-800 dark:text-white text-sm focus:ring-1 focus:ring-[#BDA06A]" 
                   placeholder="ООО «Компания»" 
                 />
               </div>
               <div>
-                <label className="block text-xs uppercase font-bold text-slate-300 mb-2">{t.taskLabel}</label>
+                <label className="block text-xs uppercase font-bold text-slate-500 dark:text-slate-300 mb-2.5">{t.taskLabel}</label>
                 <input 
                   type="text" 
                   value={formData.task} 
                   onChange={(e) => setFormData({ ...formData, task: e.target.value })} 
-                  className="w-full px-4 py-3.5 rounded bg-[#090b0e] border border-[#1e232d] text-white focus:outline-none focus:border-[#D4AF37] text-sm" 
+                  className="w-full px-4 py-3.5 rounded bg-white dark:bg-[#00102b] border border-slate-200 dark:border-[#BDA06A]/30 focus:border-[#BDA06A] transition-colors text-slate-800 dark:text-white text-sm focus:ring-1 focus:ring-[#BDA06A]" 
                   placeholder="Стенд 150 м², вывеска..." 
                 />
               </div>
@@ -530,45 +558,45 @@ export default function App() {
 
             <button 
               type="submit" 
-              className="w-full py-4 bg-gradient-to-r from-[#D4AF37] to-[#F3E5AB] hover:from-[#c2a032] hover:to-[#e3d59b] text-black font-extrabold uppercase rounded transition-all text-xs sm:text-sm shadow-lg shadow-[#D4AF37]/20"
+              className="w-full py-4.5 bg-[#BDA06A] hover:bg-[#a28a5a] text-black font-extrabold uppercase rounded transition-all text-xs sm:text-sm shadow-xl shadow-[#BDA06A]/15 font-sans"
             >
               {t.btnSubmit}
             </button>
-            <p className="text-[10px] text-slate-500 text-center">{t.formNotice}</p>
+            <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center mt-4">{t.formNotice}</p>
           </form>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer id="contacts" className="border-t border-[#1e232d] bg-[#050608] py-16 px-4 text-slate-400 text-xs">
+      <footer id="contacts" className="border-t border-slate-200 dark:border-[#BDA06A]/30 bg-[#00102b] py-16 px-4 text-slate-200 text-xs mt-10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-14 h-14 rounded-full border-2 border-[#D4AF37]/40 object-cover" />
-               <div className="text-lg font-black font-mono text-white">AESTHETIC<span className="text-[#D4AF37]">PRO</span></div>
+               <img src={logoImg} alt="Aesthetic Pro Logo" className="w-14 h-14 rounded-full border-2 border-[#BDA06A]/60 object-cover" />
+               <div className="text-xl font-black font-sans uppercase text-white">AESTHETIC <span className="text-[#BDA06A]">PRO</span></div>
             </div>
-            <p className="text-slate-400 leading-relaxed">
+            <p className="text-slate-200 leading-relaxed font-normal">
               ООО "AESTHETIC PRO". Производственное агентство полного цикла в Ташкенте.
             </p>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#1e232d] pb-2">Контакты</h4>
+            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#BDA06A]/40 pb-2.5">Контакты</h4>
             <div className="space-y-2 font-mono">
-              <a href="tel:+998952247585" className="block text-slate-300 hover:text-[#D4AF37] text-sm">+998 (95) 224 75 85</a>
-              <a href="tel:+998952167585" className="block text-slate-300 hover:text-[#D4AF37] text-sm">+998 (95) 216 75 85</a>
-              <a href="mailto:aestheticpro2018@gmail.com" className="block text-slate-500 hover:text-slate-300 pt-2 text-xs">aestheticpro2018@gmail.com</a>
+              <a href="tel:+998952247585" className="block text-slate-100 hover:text-[#BDA06A] text-sm">+998 (95) 224 75 85</a>
+              <a href="tel:+998952167585" className="block text-slate-100 hover:text-[#BDA06A] text-sm">+998 (95) 216 75 85</a>
+              <a href="mailto:aestheticpro2018@gmail.com" className="block text-slate-100 hover:text-[#BDA06A] pt-2 text-xs font-sans">aestheticpro2018@gmail.com</a>
             </div>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#1e232d] pb-2">Локация</h4>
-            <p className="text-slate-300 mb-3">г. Ташкент, Чиланзарский район, массив Чиланзар, 2-й квартал, д. 15</p>
-            <a href="https://yandex.uz/maps/-/CDuXuM2C" target="_blank" rel="noreferrer" className="text-[#D4AF37] hover:underline">
+            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#BDA06A]/40 pb-2.5">Локация</h4>
+            <p className="text-slate-100 mb-3.5 leading-relaxed">г. Ташкент, Чиланзарский район, массив Чиланзар, 2-й квартал, д. 15</p>
+            <a href="https://yandex.uz/maps/-/CDuXuM2C" target="_blank" rel="noreferrer" className="text-[#BDA06A] hover:underline font-semibold flex items-center gap-1.5">
               Открыть на Яндекс Картах →
             </a>
           </div>
           <div>
-            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#1e232d] pb-2">Реквизиты</h4>
-            <ul className="space-y-1.5 text-slate-500">
+            <h4 className="text-xs font-bold uppercase text-white mb-4 border-b border-[#BDA06A]/40 pb-2.5">Реквизиты</h4>
+            <ul className="space-y-2 text-slate-100 font-normal">
               <li>Плательщик НДС 12%</li>
               <li>Собственное производство</li>
               <li>Лицензированный монтаж</li>
@@ -576,7 +604,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-8 border-t border-[#12151b] flex justify-between items-center text-slate-600">
+        <div className="max-w-7xl mx-auto pt-8 border-t border-[#BDA06A]/30 flex justify-between items-center text-slate-300 font-normal">
           <p>© 2018–2026 ООО «Aesthetic Pro»</p>
           <p className="font-mono text-[10px]">TASHKENT • UZBEKISTAN</p>
         </div>
