@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 
 // ИМПОРТ ИЗОБРАЖЕНИЙ (Убедись, что файлы лежат в src/assets/)
 // Логотип теперь импортируется как файл, чтобы Vite его видел
-import logoImg from './assets/logo.jpg'; 
 
 import uzbekistanImg from './assets/uzbekistan_airports.jpg';
 import paynetImg from './assets/paynet_expo.jpg';
@@ -10,6 +9,12 @@ import bigFamilyImg from './assets/big_family_group.jpg';
 import luxuryShowroomImg from './assets/luxury_showroom.jpg';
 import villaImg from './assets/villa_exterior.jpg';
 import diningImg from './assets/dining_interior.jpg';
+
+<img 
+  src="/logo.jpg" 
+  alt="Aesthetic Pro Logo" 
+  className="..."
+/>
 
 // СЛОВАРЬ ПЕРЕВОДОВ (С учетом Light/Dark Mode и цветов лого)
 const translations = {
@@ -290,8 +295,8 @@ export default function App() {
 
           <div className="hidden sm:flex items-center gap-5">
             <div className="text-right">
-              <a href="tel:+998952247585" className="block text-base font-bold text-[#002157] dark:text-white transition-colors font-mono">
-                +998 (95) 224 75 85
+              <a href="tel:+998 95 216 75 85" className="block text-base font-bold text-[#002157] dark:text-white transition-colors font-mono">
+                +998 (95) 216 75 85
               </a>
               <span className="text-[10px] text-slate-500 uppercase tracking-wider">{t.dept}</span>
             </div>
