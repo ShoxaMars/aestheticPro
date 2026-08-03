@@ -14,7 +14,7 @@ const portfolioProjects = [
     category: "ЭКСПО",
     image: uzbekistanImg,
     stats: "320 м² • Срок: 12 дней",
-    desc: "Проектирование и застройка масшабного стенда под ключ. Сложные несущие металлические консоли, LED-экраны P2.5 высокого разрешения, отдельная закрытая VIP-зона для переговоров."
+    desc: "Проектирование и застройка масштабного стенда под ключ. Сложные несущие металлические консоли, LED-экраны P2.5 высокого разрешения, отдельная закрытая VIP-зона для переговоров."
   },
   {
     title: "Интерактивный стенд PAYNET",
@@ -113,16 +113,16 @@ const advantages = [
 
 const stepsData = [
   { num: "01", title: "Технический Аудит и Замеры", desc: "Выезд инженера на объект, проверка несущих конструкций, точек подключения электричества и составление точного ТЗ." },
-  { num: "02", title: "3D-Визуализация и Инжиниринг", desc: "Разработка фотореалистичного 3D-макета, чертежей КМ/КМД и полный детальный расчет сметы с фиксированной ценой." },
+  { num: "02", title: "3D-Визуализация и Инжиниринг", desc: "Разработка фотореалистичного 3D-макета, чертежей КМ/КМД и детальный просчет проекта с фиксированной ценой." },
   { num: "03", title: "Производство в Собственном Цеху", desc: "Раскрой материалов на ЧПУ, гибка, сварка каркасов, порошковая покраска и сборка светодиодных модулей." },
   { num: "04", title: "Логистика и Ночной Монтаж", desc: "Доставка спецтранспортом, безопасный монтаж на объекте без остановки работы вашего бизнеса и финальная юстировка." },
   { num: "05", title: "Сдача Объекта и Сервис", desc: "Подписание актов выполненных работ, передача исполнительной документации и постановка на гарантийное обслуживание." }
 ];
 
 const languages = [
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { code: 'uz', name: "O'zbekcha", flag: '🇺🇿' },
-  { code: 'en', name: 'English', flag: '🇬🇧' },
+  { code: 'ru', name: 'RU', flag: '🇷🇺' },
+  { code: 'uz', name: 'UZ', flag: '🇺🇿' },
+  { code: 'en', name: 'EN', flag: '🇬🇧' },
 ];
 
 export default function App() {
@@ -143,7 +143,7 @@ export default function App() {
     e.preventDefault();
     const TELEGRAM_TOKEN = '8789762188:AAHHoTVVVkkZokBywcgFRApomADMZzD9IRQ';
     const CHAT_ID = '5836081232';
-    const text = `💼 *НОВАЯ ЗАЯВКА С САЙТА (B2B)*\n\n👤 *Имя:* ${formData.name}\n📞 *Телефон:* ${formData.phone}\n🏢 *Компания:* ${formData.company || 'Не указана'}\n📝 *Задача:* ${formData.task || 'Не описана'}`;
+    const text = `💼 *НОВАЯ ЗАЯВКА / ЗАКАЗ С САЙТА*\n\n👤 *Имя:* ${formData.name}\n📞 *Телефон:* ${formData.phone}\n🏢 *Компания:* ${formData.company || 'Не указана'}\n📝 *Задача:* ${formData.task || 'Не описана'}`;
     
     try {
       const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
@@ -153,7 +153,7 @@ export default function App() {
       });
 
       if (response.ok) {
-        alert('Заявка успешно принята! Наш главный инженер свяжется с вами в течение 15 минут.');
+        alert('Заказ успешно отправлен! Наш инженер свяжется с вами в течение 15 минут.');
         setFormData({ name: '', phone: '', company: '', task: '' });
       } else {
         alert('Ошибка при отправке. Пожалуйста, позвоните нам напрямую.');
@@ -174,29 +174,15 @@ export default function App() {
       
       {/* TOP INFOBAR */}
       <div className="bg-[#050608] border-b border-slate-800 text-[11px] font-semibold text-slate-400 py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 relative">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex items-center gap-6">
             <span>🏭 Собственное производство в Ташкенте</span>
             <span className="hidden md:inline">🏛️ Работаем с НДС (12%)</span>
-            <span className="hidden md:inline">⚡ Гарантия на изделия от 24 месяцев</span>
+            <span className="hidden md:inline">⚡ Гарантия от 24 месяцев</span>
           </div>
           <div className="flex items-center gap-4 text-slate-300">
             <span>Пн-Сб: 09:00 — 19:00</span>
             <a href="mailto:aestheticpro2018@gmail.com" className="hover:text-amber-400 transition-colors">aestheticpro2018@gmail.com</a>
-          </div>
-
-          {/* LANGUAGE SELECTOR */}
-          <div className="absolute top-1/2 right-4 -translate-y-1/2 flex items-center gap-2 bg-[#13161c] border border-slate-700 rounded p-1 shadow-md">
-            {languages.map(lang => (
-              <button 
-                key={lang.code} 
-                onClick={() => setCurrentLang(lang)}
-                className={`w-7 h-7 flex items-center justify-center rounded text-base transition-colors ${currentLang.code === lang.code ? 'bg-amber-500' : 'hover:bg-slate-800'}`}
-                title={lang.name}
-              >
-                {lang.flag}
-              </button>
-            ))}
           </div>
         </div>
       </div>
@@ -205,11 +191,12 @@ export default function App() {
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[#0d0f12]/90 border-b border-slate-800/80 shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
           
+          {/* ЛОГОТИП (КРУГЛЫЙ И БОЛЬШОЙ) */}
           <a href="#" className="flex items-center gap-4 group">
             <img 
               src="/logo.jpg" 
               alt="Aesthetic Pro Logo" 
-              className="w-16 h-16 rounded-full border-2 border-amber-500/30 object-cover group-hover:border-amber-500 transition-all duration-300 shadow-xl"
+              className="w-16 h-16 rounded-full border-2 border-amber-500/40 object-cover group-hover:border-amber-500 transition-all duration-300 shadow-xl"
             />
             <div>
               <div className="text-xl sm:text-2xl font-black font-mono tracking-wider uppercase text-white group-hover:text-amber-400 transition-colors">
@@ -219,6 +206,7 @@ export default function App() {
             </div>
           </a>
 
+          {/* НАВИГАЦИЯ */}
           <nav className="hidden lg:flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-300">
             {navLinks.map(link => (
               <a key={link.name} href={link.href} className="hover:text-amber-400 transition-colors py-1 border-b-2 border-transparent hover:border-amber-500">
@@ -227,14 +215,36 @@ export default function App() {
             ))}
           </nav>
 
+          {/* ПРАВАЯ ЧАСТЬ: ВЫБОР ЯЗЫКА + ТЕЛЕФОН + КНОПКА ЗАКАЗА */}
           <div className="hidden sm:flex items-center gap-5">
+            
+            {/* БЛОК ПЕРЕКЛЮЧЕНИЯ ЯЗЫКОВ */}
+            <div className="flex items-center gap-1 bg-[#13161c] border border-slate-800 rounded-lg p-1">
+              {languages.map(lang => (
+                <button 
+                  key={lang.code} 
+                  onClick={() => setCurrentLang(lang)}
+                  className={`px-2 py-1 rounded text-xs font-bold transition-all flex items-center gap-1 ${
+                    currentLang.code === lang.code 
+                      ? 'bg-amber-500 text-black shadow-md' 
+                      : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  }`}
+                >
+                  <span>{lang.flag}</span>
+                  <span className="text-[10px] uppercase">{lang.name}</span>
+                </button>
+              ))}
+            </div>
+
             <div className="text-right">
               <a href="tel:+998952247585" className="block text-base font-bold text-white hover:text-amber-400 transition-colors font-mono">
                 +998 (95) 224 75 85
               </a>
               <span className="text-[10px] text-slate-400 uppercase tracking-wider">Отдел проектов</span>
             </div>
-            <a href="#contact-form" className="px-6 py-3 text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-black rounded transition-all shadow-lg hover:shadow-amber-500/20">
+
+            {/* ЗАМЕНЕНО НА "СДЕЛАТЬ ЗАКАЗ" */}
+            <a href="#contact-form" className="px-5 py-3 text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-black rounded transition-all shadow-lg hover:shadow-amber-500/20">
               Сделать заказ
             </a>
           </div>
@@ -250,17 +260,40 @@ export default function App() {
           </button>
         </div>
 
+        {/* МОБИЛЬНОЕ МЕНЮ */}
         {mobileMenuOpen && (
           <div className="lg:hidden bg-[#13161c] border-b border-slate-800 px-6 py-6 space-y-4">
+            
+            {/* ЯЗЫКИ В МОБИЛЬНОМ МЕНЮ */}
+            <div className="flex items-center gap-2 pb-4 border-b border-slate-800">
+              <span className="text-xs text-slate-400">Язык:</span>
+              <div className="flex items-center gap-2">
+                {languages.map(lang => (
+                  <button 
+                    key={lang.code} 
+                    onClick={() => setCurrentLang(lang)}
+                    className={`px-3 py-1 rounded text-xs font-bold border ${
+                      currentLang.code === lang.code 
+                        ? 'bg-amber-500 text-black border-amber-500' 
+                        : 'bg-slate-900 border-slate-800 text-slate-300'
+                    }`}
+                  >
+                    {lang.flag} {lang.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {navLinks.map(link => (
               <a key={link.name} href={link.href} onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold uppercase tracking-wider text-slate-300 hover:text-amber-400">
                 {link.name}
               </a>
             ))}
+
             <div className="pt-4 border-t border-slate-800 flex flex-col gap-3">
               <a href="tel:+998952247585" className="text-base font-bold text-amber-400 font-mono">📞 +998 (95) 224 75 85</a>
               <a href="#contact-form" onClick={() => setMobileMenuOpen(false)} className="text-center py-3 text-xs font-bold uppercase tracking-wider bg-amber-500 text-black rounded">
-                Оформить заказ
+                Сделать заказ
               </a>
             </div>
           </div>
@@ -286,8 +319,9 @@ export default function App() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
+          {/* ЗАМЕНЕНО НА "СДЕЛАТЬ ЗАКАЗ" */}
           <a href="#contact-form" className="px-8 py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded text-xs sm:text-sm uppercase tracking-widest transition-all shadow-xl hover:shadow-amber-500/20 text-center">
-            Оформить заказ прямо сейчас
+            Сделать заказ напрямую
           </a>
           <a href="#portfolio" className="px-8 py-4 bg-slate-900 border border-slate-700 hover:border-amber-500 text-slate-200 hover:text-white font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             Смотреть выполненные объекты
@@ -362,7 +396,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. ПРЕИМУЩЕСТВА (ДЛЯ БИЗНЕСА) */}
+      {/* 4. ПРЕИМУЩЕСТВА */}
       <section id="advantages" className="py-20 px-4 max-w-7xl mx-auto border-t border-slate-800/80 scroll-mt-20">
         <div className="mb-14 text-center max-w-3xl mx-auto">
           <div className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Почему нас выбирают институциональные клиенты</div>
@@ -388,7 +422,7 @@ export default function App() {
           <div>
             <div className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Портфолио выполненных объектов</div>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">
-            Реализованные проекты
+              Реализованные проекты
             </h2>
           </div>
           
@@ -459,7 +493,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 7. ФОРМА ЗАЯВКИ (B2B) */}
+      {/* 7. ФОРМА ЗАЯВКИ */}
       <section id="contact-form" className="py-20 px-4 max-w-4xl mx-auto scroll-mt-20">
         <div className="p-8 sm:p-12 rounded-lg border border-amber-500/40 bg-[#13161c] shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -470,7 +504,7 @@ export default function App() {
               Оформить заказ
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
-              Заполните форму — наш главный инженер свяжется с вами, уточнит параметры и подготовит смету с разбивкой по материалам.
+              Заполните форму — наш главный инженер свяжется с вами, уточнит детали и оформит ваш проект.
             </p>
           </div>
 
@@ -527,7 +561,7 @@ export default function App() {
               type="submit" 
               className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold uppercase tracking-widest rounded transition-all shadow-lg hover:shadow-amber-500/20 text-xs sm:text-sm"
             >
-              Отправить заказ инженеру
+              Отправить заказ
             </button>
             <p className="text-[10px] text-slate-500 text-center">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных. Работаем по NDA по запросу.</p>
           </form>
