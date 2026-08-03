@@ -75,7 +75,7 @@ const fullServices = [
       "Выставочные стенды (двухэтажные и эксклюзивные)",
       "Музейные экспозиции и герметичные витрины",
       "Оформление флагманских шоурумов и автосалонов",
-      "Сценическое оборудование и декорации"
+      "Сценография и театральные декорации"
     ]
   },
   {
@@ -119,10 +119,17 @@ const stepsData = [
   { num: "05", title: "Сдача Объекта и Сервис", desc: "Подписание актов выполненных работ, передача исполнительной документации и постановка на гарантийное обслуживание." }
 ];
 
+const languages = [
+  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+  { code: 'uz', name: "O'zbekcha", flag: '🇺🇿' },
+  { code: 'en', name: 'English', flag: '🇬🇧' },
+];
+
 export default function App() {
   const [formData, setFormData] = useState({ name: '', phone: '', company: '', task: '' });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('Все');
+  const [currentLang, setCurrentLang] = useState(languages[0]);
 
   const navLinks = [
     { name: "Услуги", href: "#services" },
@@ -167,7 +174,7 @@ export default function App() {
       
       {/* TOP INFOBAR */}
       <div className="bg-[#050608] border-b border-slate-800 text-[11px] font-semibold text-slate-400 py-2 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 relative">
           <div className="flex items-center gap-6">
             <span>🏭 Собственное производство в Ташкенте</span>
             <span className="hidden md:inline">🏛️ Работаем с НДС (12%)</span>
@@ -177,6 +184,20 @@ export default function App() {
             <span>Пн-Сб: 09:00 — 19:00</span>
             <a href="mailto:aestheticpro2018@gmail.com" className="hover:text-amber-400 transition-colors">aestheticpro2018@gmail.com</a>
           </div>
+
+          {/* LANGUAGE SELECTOR */}
+          <div className="absolute top-1/2 right-4 -translate-y-1/2 flex items-center gap-2 bg-[#13161c] border border-slate-700 rounded p-1 shadow-md">
+            {languages.map(lang => (
+              <button 
+                key={lang.code} 
+                onClick={() => setCurrentLang(lang)}
+                className={`w-7 h-7 flex items-center justify-center rounded text-base transition-colors ${currentLang.code === lang.code ? 'bg-amber-500' : 'hover:bg-slate-800'}`}
+                title={lang.name}
+              >
+                {lang.flag}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -184,11 +205,11 @@ export default function App() {
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[#0d0f12]/90 border-b border-slate-800/80 shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
           
-          <a href="#" className="flex items-center gap-3 group">
+          <a href="#" className="flex items-center gap-4 group">
             <img 
               src="/logo.jpg" 
               alt="Aesthetic Pro Logo" 
-              className="w-11 h-11 rounded-md border border-amber-500/30 object-cover group-hover:border-amber-500 transition-all duration-300 shadow-md"
+              className="w-16 h-16 rounded-full border-2 border-amber-500/30 object-cover group-hover:border-amber-500 transition-all duration-300 shadow-xl"
             />
             <div>
               <div className="text-xl sm:text-2xl font-black font-mono tracking-wider uppercase text-white group-hover:text-amber-400 transition-colors">
@@ -213,8 +234,8 @@ export default function App() {
               </a>
               <span className="text-[10px] text-slate-400 uppercase tracking-wider">Отдел проектов</span>
             </div>
-            <a href="#contact-form" className="px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-black rounded transition-all shadow-lg hover:shadow-amber-500/20">
-              Расчет сметы
+            <a href="#contact-form" className="px-6 py-3 text-xs font-bold uppercase tracking-wider bg-amber-500 hover:bg-amber-400 text-black rounded transition-all shadow-lg hover:shadow-amber-500/20">
+              Сделать заказ
             </a>
           </div>
 
@@ -239,7 +260,7 @@ export default function App() {
             <div className="pt-4 border-t border-slate-800 flex flex-col gap-3">
               <a href="tel:+998952247585" className="text-base font-bold text-amber-400 font-mono">📞 +998 (95) 224 75 85</a>
               <a href="#contact-form" onClick={() => setMobileMenuOpen(false)} className="text-center py-3 text-xs font-bold uppercase tracking-wider bg-amber-500 text-black rounded">
-                Запросить КП
+                Оформить заказ
               </a>
             </div>
           </div>
@@ -266,7 +287,7 @@ export default function App() {
 
         <div className="flex flex-col sm:flex-row gap-4">
           <a href="#contact-form" className="px-8 py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold rounded text-xs sm:text-sm uppercase tracking-widest transition-all shadow-xl hover:shadow-amber-500/20 text-center">
-            Рассчитать коммерческое предложение
+            Оформить заказ прямо сейчас
           </a>
           <a href="#portfolio" className="px-8 py-4 bg-slate-900 border border-slate-700 hover:border-amber-500 text-slate-200 hover:text-white font-bold rounded text-xs sm:text-sm uppercase tracking-widest transition-all text-center">
             Смотреть выполненные объекты
@@ -334,7 +355,7 @@ export default function App() {
                 </div>
               </div>
               <a href="#contact-form" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 transition-colors pt-2">
-                Заказать направление <span>→</span>
+                Сделать заказ <span>→</span>
               </a>
             </div>
           ))}
@@ -367,7 +388,7 @@ export default function App() {
           <div>
             <div className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Портфолио выполненных объектов</div>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white">
-              Реализованные проекты
+            Реализованные проекты
             </h2>
           </div>
           
@@ -446,7 +467,7 @@ export default function App() {
           <div className="mb-8">
             <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">Прямой контакт с инжинирингом</span>
             <h2 className="text-2xl sm:text-4xl font-black uppercase tracking-wide text-white mt-1">
-              Запросить коммерческое предложение
+              Оформить заказ
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 mt-2">
               Заполните форму — наш главный инженер свяжется с вами, уточнит параметры и подготовит смету с разбивкой по материалам.
@@ -506,7 +527,7 @@ export default function App() {
               type="submit" 
               className="w-full py-4 bg-amber-500 hover:bg-amber-400 text-black font-extrabold uppercase tracking-widest rounded transition-all shadow-lg hover:shadow-amber-500/20 text-xs sm:text-sm"
             >
-              Отправить запрос на расчет сметы
+              Отправить заказ инженеру
             </button>
             <p className="text-[10px] text-slate-500 text-center">Нажимая кнопку, вы подтверждаете согласие на обработку персональных данных. Работаем по NDA по запросу.</p>
           </form>
@@ -518,8 +539,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-9 h-9 rounded border border-slate-700 object-cover" />
+            <div className="flex items-center gap-4">
+               <img src="/logo.jpg" alt="Aesthetic Pro Logo" className="w-14 h-14 rounded-full border-2 border-slate-700 object-cover" />
                <div className="text-lg font-black font-mono text-white">AESTHETIC PRO</div>
             </div>
             <p className="text-slate-400 leading-relaxed">
