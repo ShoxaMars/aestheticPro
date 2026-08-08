@@ -1,53 +1,21 @@
 @import "tailwindcss";
 
-/* === НАСТРОЙКА ТЕМЫ TAILWIND V4 === */
-@theme {
-  --color-cyber-dark: #050609;
-  --color-cyber-card: rgba(13, 17, 29, 0.80);
-  --color-neon-blue: #00f3ff;
-  --color-neon-pink: #ff007f;
+/* Для Tailwind CSS v4 */
+@variant dark (&:where(.dark, .dark *));
+
+/* Базовые директивы для Tailwind CSS v3 (если используется v3) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   
-  --font-display: 'Orbitron', sans-serif;
-  --font-sans: 'Inter', sans-serif;
-
-  --shadow-neon-blue: 0 0 15px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.2);
-  --shadow-neon-pink: 0 0 15px rgba(255, 0, 127, 0.5), 0 0 30px rgba(255, 0, 127, 0.2);
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@700;900&display=swap');
-
-/* Плавный скролл при клике на шапку */
-html {
-  scroll-behavior: smooth;
-}
-
-:root {
-  background-color: var(--color-cyber-dark);
-  color: #f1f5f9;
-}
-
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  overflow-x: hidden; /* Предотвращает горизонтальный скролл на телефонах */
-  
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(0, 243, 255, 0.12), transparent 40%),
-    radial-gradient(circle at 80% 80%, rgba(255, 0, 127, 0.1), transparent 40%),
-    linear-gradient(to bottom, rgba(5, 6, 9, 0.88), rgba(5, 6, 9, 0.96)),
-    url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2560&auto=format&fit=crop');
-    
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-h1, h2, h3, h4, .font-display {
-  font-family: var(--font-display);
-  letter-spacing: 0.05em;
-}
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #050609; }
-::-webkit-scrollbar-thumb { background: #ff007f; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #00f3ff; }
